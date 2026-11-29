@@ -51,7 +51,7 @@ function getErrorMessage(body: unknown) {
 export async function createSellerProduct(product: SellerProductPayload): Promise<unknown> {
   const response = await fetch(SELLER_PRODUCTS_API_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "x-seller-id": product.sellerId },
     body: JSON.stringify(product),
   });
 

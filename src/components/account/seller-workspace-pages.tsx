@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, PackagePlus } from "lucide-react";
 
-import { SellerAddProductForm } from "./seller-add-product-form";
+import { SellerProductPlanGate } from "./seller-product-plan-gate";
 import { SellerProductsTable } from "./seller-products-table";
 import { SellerOrdersTable } from "./seller-orders-table";
 import { SellerSettingsForm } from "./seller-settings-form";
@@ -36,7 +36,7 @@ export function SellerAddProductPage({ sellerId }: { sellerId: string }) {
           </Link>
         }
       />
-      <SellerAddProductForm sellerId={sellerId} />
+      <SellerProductPlanGate sellerId={sellerId} />
     </div>
   );
 }
