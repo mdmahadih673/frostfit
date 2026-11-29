@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { Activity, AlertCircle, ArrowRight, ArrowUpRight, BarChart3, Boxes, CircleCheck, Clock3, Image as ImageIcon, MessageSquareText, PackageSearch, RefreshCw, Store, Tags, Users, WalletCards } from "lucide-react";
+import { Activity, AlertCircle, ArrowRight, ArrowUpRight, Banknote, BarChart3, Boxes, CircleCheck, Clock3, Image as ImageIcon, MessageSquareText, PackageSearch, RefreshCw, Store, Tags, Users, WalletCards } from "lucide-react";
 
 import { getAdminProducts } from "@/lib/api/admin/products";
 import type { SellerProduct } from "@/lib/api/product/get-seller-products";
@@ -49,6 +49,7 @@ export function AdminOverviewPage({ adminId, name }: { adminId: string; name: st
     { title: "User accounts", description: "Manage customer, seller, and admin access", href: "/dashboard/admin/users", icon: Users },
     { title: "Admin activity", description: "Review account and product decisions", href: "/dashboard/admin/activity", icon: Activity },
     { title: "Payout requests", description: "Review seller payout requests", href: "/dashboard/admin/payouts", icon: WalletCards },
+    { title: "Seller payments", description: "Review Stripe payments for seller product upgrades", href: "/dashboard/admin/payments", icon: Banknote },
   ];
 
   return <div className="space-y-5">
