@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 
 import { CustomerDashboard } from "@/components/account/customer-dashboard";
-import { AdminDashboard } from "@/components/account/admin-dashboard";
 import { SellerDashboardLayout } from "@/components/account/seller-dashboard-layout";
 import { SellerDashboardOverview } from "@/components/account/seller-dashboard-overview";
 import { getRequiredSession } from "@/lib/get-required-session";
@@ -42,7 +42,7 @@ async function DashboardContent() {
   }
 
   if (user.role === USER_ROLES.admin) {
-    return <AdminDashboard name={name} email={user.email} adminId={user.id} />;
+    redirect("/dashboard/admin");
   }
 
   const role =
