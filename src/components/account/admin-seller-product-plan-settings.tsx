@@ -61,7 +61,7 @@ export function AdminSellerProductPlanSettings({ adminId }: { adminId: string })
       </div>
       {error && <p role="alert" className="mt-4 rounded-xl bg-[#fff1ef] px-4 py-3 text-sm text-[#8b4035]">{error}</p>}
       {notice && <p role="status" className="mt-4 rounded-xl bg-[#edf5ef] px-4 py-3 text-sm text-[#28513c]">{notice}</p>}
-      {plan && <p className="mt-4 text-xs text-[#788079]">Stripe checkout: {plan.stripeConfigured ? "Configured" : "Needs server keys and webhook secret"}</p>}
+      {plan && <p className="mt-4 text-xs text-[#788079]">Stripe checkout: {plan.stripeConfigured ? "Ready to accept payments" : "Add STRIPE_SECRET_KEY (or STRIP_SECRET_KEY) to the backend environment"}. A webhook secret is optional but recommended for automatic confirmation.</p>}
     </form>}
   </section>;
 }

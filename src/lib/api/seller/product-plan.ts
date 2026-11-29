@@ -38,3 +38,9 @@ export async function startSellerProductPlanCheckout(sellerId: string) {
   }));
   return body.url;
 }
+
+export async function verifySellerProductCheckout(sellerId: string, sessionId: string) {
+  return readResponse<{ verified: boolean }>(await fetch(`${API_BASE_URL}/api/seller/product-plan/verify-checkout?session_id=${encodeURIComponent(sessionId)}`, {
+    headers: sellerHeaders(sellerId), cache: "no-store",
+  }));
+}

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ArrowUpRight, CheckCircle2, LoaderCircle, RefreshCw, ShieldCheck } from "lucide-react";
 
-import { getSellerProductPlan, startSellerProductPlanCheckout, type SellerProductPlan } from "@/lib/api/seller/product-plan";
+import { getSellerProductPlan, startSellerProductPlanCheckout, verifySellerProductCheckout, type SellerProductPlan } from "@/lib/api/seller/product-plan";
 import { SellerAddProductForm } from "./seller-add-product-form";
 
 function formatFee(amount: number, currency: "bdt" | "usd") {
@@ -21,14 +21,25 @@ export function SellerProductPlanGate({ sellerId }: { sellerId: string }) {
   const refresh = useCallback(async () => {
     setLoading(true);
     setError(null);
-    try { setPlan(await getSellerProductPlan(sellerId)); }
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const sessionId = params.get("upgrade") === "success" ? params.get("session_id") : null;
+      if (sessionId) await verifySellerProductCheckout(sellerId, sessionId);
+      setPlan(await getSellerProductPlan(sellerId));
+    }
     catch (requestError) { setError(requestError instanceof Error ? requestError.message : "Could not load your product plan."); }
     finally { setLoading(false); }
   }, [sellerId]);
 
   useEffect(() => {
     let active = true;
-    getSellerProductPlan(sellerId)
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get("upgrade") === "success" ? params.get("session_id") : null;
+    const loadPlan = async () => {
+      if (sessionId) await verifySellerProductCheckout(sellerId, sessionId);
+      return getSellerProductPlan(sellerId);
+    };
+    loadPlan()
       .then((result) => { if (active) setPlan(result); })
       .catch((requestError) => { if (active) setError(requestError instanceof Error ? requestError.message : "Could not load your product plan."); })
       .finally(() => { if (active) setLoading(false); });
