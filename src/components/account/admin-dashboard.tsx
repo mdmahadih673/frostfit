@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertCircle, ArrowRight, ArrowUpRight, Boxes, Check, CircleCheck, Clock3, PackageSearch, RefreshCw, ShieldCheck, Store, Users, X } from "lucide-react";
+import { AlertCircle, ArrowRight, ArrowUpRight, Boxes, Check, CircleCheck, Clock3, PackageSearch, RefreshCw, ShieldCheck, Store, Users, ClipboardList, X } from "lucide-react";
 
 import { Navbar } from "@/components/home/navbar";
 import { AdminUsersManagement } from "@/components/account/admin-users-management";
+import { AdminOrdersManagement } from "@/components/account/admin-orders-management";
 import { getAdminProducts, reviewSellerProduct } from "@/lib/api/admin/products";
 import type { SellerProduct } from "@/lib/api/product/get-seller-products";
 
@@ -105,6 +106,7 @@ export function AdminDashboard({ name, email, adminId }: { name: string; email: 
             <nav aria-label="Admin dashboard" className="mt-4 space-y-1">
               <a href="#overview" className="flex min-h-10 items-center gap-2 rounded-xl bg-[#edf0ec] px-3 py-2 text-sm font-medium text-[#1d2c27]"><Store aria-hidden="true" className="size-4" /> Overview</a>
               <a href="#pending-reviews" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><Clock3 aria-hidden="true" className="size-4" /> <span className="flex-1">Pending reviews</span><span className="rounded-full bg-[#f4efe3] px-2 py-0.5 text-xs font-medium text-[#806a37]">{pendingCount}</span></a>
+              <a href="#orders-returns" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><ClipboardList aria-hidden="true" className="size-4" /> Orders &amp; returns</a>
               <a href="#users" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><Users aria-hidden="true" className="size-4" /> Users</a>
               <a href="#catalog" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><Boxes aria-hidden="true" className="size-4" /> Catalog health</a>
               <a href="#recent-listings" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><PackageSearch aria-hidden="true" className="size-4" /> Recent listings</a>
@@ -166,6 +168,8 @@ export function AdminDashboard({ name, email, adminId }: { name: string; email: 
                 </article>)}
               </div> : <div className="mt-5 rounded-2xl border border-dashed border-[#cbd2cc] bg-white px-5 py-9 text-center"><CircleCheck aria-hidden="true" className="mx-auto size-7 text-[#4e795c]" /><p className="mt-3 text-sm font-medium text-[#1d2c27]">All caught up</p><p className="mt-1 text-sm text-[#788079]">There are no products waiting for review.</p></div>}
             </section>
+
+            <AdminOrdersManagement adminId={adminId} />
 
             <section className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
               <article id="recent-listings" className="min-w-0 rounded-3xl border border-[#e1e4df] bg-[#f9faf8] p-5 sm:p-7">
