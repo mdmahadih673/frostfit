@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertCircle, ArrowRight, ArrowUpRight, Boxes, Check, CircleCheck, Clock3, PackageSearch, RefreshCw, ShieldCheck, Store, Users, X } from "lucide-react";
+import { AlertCircle, ArrowRight, ArrowUpRight, Boxes, Check, CircleCheck, Clock3, MessageSquareText, PackageSearch, RefreshCw, ShieldCheck, Store, Users, X } from "lucide-react";
 
 import { Navbar } from "@/components/home/navbar";
+import { AdminReviewModeration } from "@/components/account/admin-review-moderation";
 import { AdminSellerManagement } from "@/components/account/admin-seller-management";
 import { AdminUsersManagement } from "@/components/account/admin-users-management";
 import { getAdminProducts, reviewSellerProduct } from "@/lib/api/admin/products";
@@ -107,6 +108,7 @@ export function AdminDashboard({ name, email, adminId }: { name: string; email: 
               <a href="#overview" className="flex min-h-10 items-center gap-2 rounded-xl bg-[#edf0ec] px-3 py-2 text-sm font-medium text-[#1d2c27]"><Store aria-hidden="true" className="size-4" /> Overview</a>
               <a href="#pending-reviews" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><Clock3 aria-hidden="true" className="size-4" /> <span className="flex-1">Pending reviews</span><span className="rounded-full bg-[#f4efe3] px-2 py-0.5 text-xs font-medium text-[#806a37]">{pendingCount}</span></a>
               <a href="#seller-management" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><Store aria-hidden="true" className="size-4" /> Seller management</a>
+              <a href="#review-moderation" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><MessageSquareText aria-hidden="true" className="size-4" /> Review moderation</a>
               <a href="#users" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><Users aria-hidden="true" className="size-4" /> Users</a>
               <a href="#catalog" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><Boxes aria-hidden="true" className="size-4" /> Catalog health</a>
               <a href="#recent-listings" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><PackageSearch aria-hidden="true" className="size-4" /> Recent listings</a>
@@ -182,6 +184,8 @@ export function AdminDashboard({ name, email, adminId }: { name: string; email: 
             </section>
 
             <AdminSellerManagement adminId={adminId} />
+
+            <AdminReviewModeration adminId={adminId} />
 
             <AdminUsersManagement adminId={adminId} />
 
