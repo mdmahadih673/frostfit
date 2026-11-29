@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertCircle, ArrowRight, ArrowUpRight, Boxes, Check, CircleCheck, Clock3, MessageSquareText, PackageSearch, RefreshCw, ShieldCheck, Store, Users, X } from "lucide-react";
+import { AlertCircle, ArrowRight, ArrowUpRight, BarChart3, Boxes, Check, CircleCheck, Clock3, MessageSquareText, PackageSearch, RefreshCw, ShieldCheck, Store, Users, X } from "lucide-react";
 
 import { Navbar } from "@/components/home/navbar";
+import { AdminPlatformAnalytics } from "@/components/account/admin-platform-analytics";
 import { AdminReviewModeration } from "@/components/account/admin-review-moderation";
 import { AdminSellerManagement } from "@/components/account/admin-seller-management";
 import { AdminUsersManagement } from "@/components/account/admin-users-management";
@@ -107,6 +108,7 @@ export function AdminDashboard({ name, email, adminId }: { name: string; email: 
             <nav aria-label="Admin dashboard" className="mt-4 space-y-1">
               <a href="#overview" className="flex min-h-10 items-center gap-2 rounded-xl bg-[#edf0ec] px-3 py-2 text-sm font-medium text-[#1d2c27]"><Store aria-hidden="true" className="size-4" /> Overview</a>
               <a href="#pending-reviews" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><Clock3 aria-hidden="true" className="size-4" /> <span className="flex-1">Pending reviews</span><span className="rounded-full bg-[#f4efe3] px-2 py-0.5 text-xs font-medium text-[#806a37]">{pendingCount}</span></a>
+              <a href="#platform-analytics" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><BarChart3 aria-hidden="true" className="size-4" /> Platform analytics</a>
               <a href="#seller-management" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><Store aria-hidden="true" className="size-4" /> Seller management</a>
               <a href="#review-moderation" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><MessageSquareText aria-hidden="true" className="size-4" /> Review moderation</a>
               <a href="#users" className="flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#626b64] transition hover:bg-[#edf0ec] hover:text-[#1d2c27]"><Users aria-hidden="true" className="size-4" /> Users</a>
@@ -143,6 +145,8 @@ export function AdminDashboard({ name, email, adminId }: { name: string; email: 
                 <p className="mt-4 min-h-9 text-2xl font-semibold tracking-[-0.04em] text-[#1d2c27]">{isLoading ? "…" : value.toLocaleString()}</p><p className="mt-1 text-xs text-[#89918b]">{note}</p>
               </article>)}
             </section>
+
+            <AdminPlatformAnalytics adminId={adminId} />
 
             <section id="pending-reviews" aria-labelledby="pending-review-heading" className="scroll-mt-28 rounded-3xl border border-[#e1e4df] bg-[#f9faf8] p-5 sm:p-7">
               <div className="flex flex-wrap items-end justify-between gap-3">
