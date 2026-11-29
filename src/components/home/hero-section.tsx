@@ -1,23 +1,41 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { getHomepageHeroImage } from "@/lib/api/homepage-hero";
+import { DEFAULT_HERO_SLIDES, getHomepageHeroSlides } from "@/lib/api/homepage-hero";
 
 import { PufferCutout } from "./puffer-cutout";
 
 export function HeroSection() {
-  const [backgroundImage, setBackgroundImage] = useState("");
+  const [slides, setSlides] = useState(DEFAULT_HERO_SLIDES);
+  const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
     let active = true;
-    getHomepageHeroImage().then((imageUrl) => { if (active) setBackgroundImage(imageUrl); }).catch(() => undefined);
+    getHomepageHeroSlides().then((nextSlides) => {
+      if (active && nextSlides.length) {
+        setSlides(nextSlides);
+        setActiveSlide(0);
+      }
+    }).catch(() => undefined);
     return () => { active = false; };
   }, []);
 
+  useEffect(() => {
+    if (slides.length < 2) return;
+    const timer = window.setInterval(() => setActiveSlide((current) => (current + 1) % slides.length), 6000);
+    return () => window.clearInterval(timer);
+  }, [slides.length]);
+
+  const showPrevious = () => setActiveSlide((current) => (current - 1 + slides.length) % slides.length);
+  const showNext = () => setActiveSlide((current) => (current + 1) % slides.length);
+
   return (
     <>
-      {backgroundImage ? <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `linear-gradient(rgba(249,249,247,0.62), rgba(249,249,247,0.62)), url("${backgroundImage}")` }} /> : null}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        {slides.map((slide, index) => <div key={slide.id} className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ transform: `translateX(${(index - activeSlide) * 100}%)`, backgroundImage: slide.imageUrl ? `url("${slide.imageUrl}")` : undefined }} />)}
+      </div>
       <div className="relative z-10 grid min-h-[760px] items-center pt-14 lg:grid-cols-[minmax(250px,0.72fr)_minmax(420px,1.35fr)_minmax(260px,0.78fr)] lg:pt-0">
         <div className="relative z-20 self-start pt-4 lg:self-center lg:pt-0">
           <p className="caption-3 mb-4 uppercase tracking-[0.18em] text-[#6f746e]">Winter 2026</p>
@@ -39,6 +57,11 @@ export function HeroSection() {
         </aside>
       </div>
       <div id="collection" className="absolute bottom-7 left-5 z-20 sm:bottom-10 sm:left-10 lg:left-14"><p className="caption-4 text-[#6f746e]">Scroll to explore</p></div>
+      {slides.length > 1 && <div aria-label="Hero banner slides" className="absolute bottom-5 right-5 z-30 flex items-center gap-1.5 rounded-full bg-white/85 p-1.5 shadow-sm sm:bottom-8 sm:right-8">
+        <button type="button" onClick={showPrevious} aria-label="Previous banner slide" className="flex size-8 items-center justify-center rounded-full text-[#1d2c27] transition hover:bg-[#edf0ec] focus-visible:outline-2 focus-visible:outline-[#1d2c27]"><ChevronLeft aria-hidden="true" className="size-4" /></button>
+        {slides.map((slide, index) => <button key={slide.id} type="button" onClick={() => setActiveSlide(index)} aria-label={`Show banner slide ${index + 1}`} aria-current={activeSlide === index ? "true" : undefined} className={`size-2.5 rounded-full transition ${activeSlide === index ? "bg-[#1d2c27]" : "bg-[#aab1ab] hover:bg-[#69736c]"}`} />)}
+        <button type="button" onClick={showNext} aria-label="Next banner slide" className="flex size-8 items-center justify-center rounded-full text-[#1d2c27] transition hover:bg-[#edf0ec] focus-visible:outline-2 focus-visible:outline-[#1d2c27]"><ChevronRight aria-hidden="true" className="size-4" /></button>
+      </div>}
     </>
   );
 }
