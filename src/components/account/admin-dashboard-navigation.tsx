@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, BarChart3, Boxes, Clock3, Image as ImageIcon, LayoutDashboard, MessageSquareText, PackageSearch, ShieldCheck, Store, Tags, Users } from "lucide-react";
+import { Activity, BarChart3, Boxes, Clock3, Image as ImageIcon, LayoutDashboard, MessageSquareText, PackageSearch, ShieldCheck, Store, Tags, Users, WalletCards } from "lucide-react";
 
 const links = [
   { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
@@ -12,6 +12,7 @@ const links = [
   { label: "Review moderation", href: "/dashboard/admin/reviews", icon: MessageSquareText },
   { label: "Users", href: "/dashboard/admin/users", icon: Users },
   { label: "Activity log", href: "/dashboard/admin/activity", icon: Activity },
+  { label: "Payout requests", href: "/dashboard/admin/payouts", icon: WalletCards },
   { label: "Catalog management", href: "/dashboard/admin/catalog-management", icon: Tags },
   { label: "Hero banner", href: "/dashboard/admin/hero-banner", icon: ImageIcon },
   { label: "Catalog health", href: "/dashboard/admin/catalog", icon: Boxes },

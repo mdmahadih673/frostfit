@@ -44,8 +44,8 @@ export function SellerDashboardNavigation() {
         })}
       </nav>
       <div className="mt-5 hidden rounded-2xl bg-[#edf0ec] p-4 lg:block">
-        <p className="text-sm font-medium text-[#1d2c27]">Need a hand?</p>
-        <p className="mt-1 text-xs leading-5 text-[#6b746d]">Seller tools are being set up for your store.</p>
+        <p className="text-sm font-medium text-[#1d2c27]">Store workspace</p>
+        <p className="mt-1 text-xs leading-5 text-[#6b746d]">Manage listings, orders, store details, and payout requests here.</p>
       </div>
     </aside>
   );

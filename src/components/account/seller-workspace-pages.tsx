@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, CircleAlert, PackagePlus, WalletCards } from "lucide-react";
+import { ArrowLeft, PackagePlus } from "lucide-react";
 
 import { SellerAddProductForm } from "./seller-add-product-form";
 import { SellerProductsTable } from "./seller-products-table";
@@ -7,6 +7,7 @@ import { SellerOrdersTable } from "./seller-orders-table";
 import { SellerSettingsForm } from "./seller-settings-form";
 import { SellerAnalyticsDashboard } from "./seller-analytics-dashboard";
 import { SellerReviewsTable } from "./seller-reviews-table";
+import { SellerPayoutsDashboard } from "./seller-payouts-dashboard";
 
 function PageHeading({ eyebrow, title, description, action }: { eyebrow: string; title: string; description: string; action?: React.ReactNode }) {
   return (
@@ -18,15 +19,6 @@ function PageHeading({ eyebrow, title, description, action }: { eyebrow: string;
       </div>
       {action}
     </header>
-  );
-}
-
-function PreviewNotice({ children = "This is a UI preview. Changes are not saved yet." }: { children?: string }) {
-  return (
-    <div className="flex items-start gap-2 rounded-xl bg-[#f4f1e8] px-4 py-3 text-sm text-[#766641]">
-      <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-      <p>{children}</p>
-    </div>
   );
 }
 
@@ -100,45 +92,24 @@ export function SellerAnalyticsPage({ sellerId }: { sellerId: string }) {
   );
 }
 
-export function SellerPayoutsPage() {
+export function SellerPayoutsPage({ sellerId }: { sellerId: string }) {
   return (
     <div className="space-y-7">
-      <PageHeading eyebrow="Finance" title="Payouts" description="Review your seller balance and manage how you receive payments." />
-      <PreviewNotice>Payout setup is not connected. No payment or bank details are being collected.</PreviewNotice>
-      <section className="grid gap-4 lg:grid-cols-[1fr_1.2fr]">
-        <article className="rounded-3xl bg-[#1d2c27] p-6 text-white sm:p-8">
-          <div className="flex items-center gap-3">
-            <WalletCards aria-hidden="true" className="size-5 text-[#c8d2ca]" />
-            <p className="text-sm text-[#c8d2ca]">Available for payout</p>
-          </div>
-          <p className="mt-6 text-4xl font-semibold tracking-[-0.05em]">—</p>
-          <p className="mt-2 text-sm text-[#c8d2ca]">Balance will appear when order payments are connected.</p>
-        </article>
-        <article className="rounded-3xl border border-[#e1e4df] bg-[#f9faf8] p-6 sm:p-8">
-          <p className="text-sm font-semibold text-[#1d2c27]">Payout method</p>
-          <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-dashed border-[#cbd2cc] bg-white p-5">
-            <div>
-              <p className="text-sm font-medium text-[#536057]">No payout method added</p>
-              <p className="mt-1 text-xs text-[#89918b]">Payment provider setup is coming later.</p>
-            </div>
-            <button type="button" disabled className="shrink-0 rounded-full bg-[#1d2c27] px-4 py-2 text-xs font-medium text-white opacity-50 disabled:cursor-not-allowed">Connect</button>
-          </div>
-        </article>
-      </section>
+      <PageHeading eyebrow="Finance" title="Payouts" description="Review sales from delivered orders and request a payout." />
+      <SellerPayoutsDashboard sellerId={sellerId} />
     </div>
   );
 }
 
-export function SellerSettingsPage() {
+export function SellerSettingsPage({ sellerId }: { sellerId: string }) {
   return (
     <div className="space-y-7">
       <PageHeading eyebrow="Store" title="Store settings" description="Manage the public details customers will see for your store." />
-      <PreviewNotice>Store settings are a UI preview. Your changes will not be saved yet.</PreviewNotice>
       <section className="rounded-3xl border border-[#e1e4df] bg-[#f9faf8] p-5 sm:p-7">
         <h2 className="text-lg font-semibold text-[#1d2c27]">Store profile</h2>
         <p className="mt-1 text-sm text-[#788079]">Basic information for your seller profile.</p>
         <div className="mt-5">
-          <SellerSettingsForm />
+          <SellerSettingsForm sellerId={sellerId} />
         </div>
       </section>
     </div>
