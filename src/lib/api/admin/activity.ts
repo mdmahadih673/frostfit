@@ -2,7 +2,7 @@ import { API_BASE_URL } from "@/lib/api/base-url";
 
 export type AdminActivityEvent = {
   _id: string;
-  action: "user_role_changed" | "product_approved" | "product_rejected" | "user_removed";
+  action: "user_created" | "user_role_changed" | "product_approved" | "product_rejected" | "user_removed";
   actor: { id: string; name: string; email: string };
   target: { id: string; name: string; email?: string; role?: string; sellerId?: string };
   details?: { fromRole?: string; toRole?: string; reason?: string };

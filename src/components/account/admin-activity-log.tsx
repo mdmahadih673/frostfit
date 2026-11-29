@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertCircle, Check, Clock3, RefreshCw, ShieldCheck, UserRound, UserRoundCog, X } from "lucide-react";
+import { AlertCircle, Check, Clock3, RefreshCw, ShieldCheck, UserRound, UserRoundCog, UserRoundPlus, X } from "lucide-react";
 
 import { getAdminActivity, type AdminActivityEvent } from "@/lib/api/admin/activity";
 
@@ -13,6 +13,7 @@ function formatDate(value: string) {
 }
 
 function describeActivity(event: AdminActivityEvent) {
+  if (event.action === "user_created") return { label: "Created a user account", Icon: UserRoundPlus, tone: "bg-[#e6f1e9] text-[#28563a]", detail: event.target.role ? `Account role: ${event.target.role}` : "Account created." };
   if (event.action === "user_role_changed") return { label: "Changed a user role", Icon: UserRoundCog, tone: "bg-[#edf2f7] text-[#405a7b]", detail: `${event.details?.fromRole ?? "unknown"} → ${event.details?.toRole ?? "unknown"}` };
   if (event.action === "product_approved") return { label: "Approved a product", Icon: Check, tone: "bg-[#e6f1e9] text-[#28563a]", detail: "Product is now approved for the storefront." };
   if (event.action === "product_rejected") return { label: "Rejected a product", Icon: X, tone: "bg-[#f7eae7] text-[#9a4b40]", detail: event.details?.reason ? `Reason: ${event.details.reason}` : "No reason was recorded." };

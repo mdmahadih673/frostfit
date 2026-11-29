@@ -14,6 +14,7 @@ export type AdminUser = {
 };
 
 export type AdminUserUpdate = Pick<AdminUser, "name" | "email" | "phone" | "image" | "role">;
+export type AdminUserCreate = AdminUserUpdate & { password: string };
 
 const ADMIN_USERS_URL = `${API_BASE_URL}/admin/users`;
 
@@ -39,6 +40,17 @@ export async function getAdminUsers(adminId: string): Promise<AdminUser[]> {
     throw new Error("Admin users response is invalid.");
   }
   return body.users as AdminUser[];
+}
+
+export async function createAdminUser(adminId: string, user: AdminUserCreate): Promise<AdminUser> {
+  const response = await fetch(ADMIN_USERS_URL, {
+    method: "POST",
+    headers: adminHeaders(adminId, true),
+    body: JSON.stringify(user),
+  });
+  const body = await readResponse(response);
+  if (typeof body !== "object" || body === null || !("user" in body)) throw new Error("Created user response is invalid.");
+  return body.user as AdminUser;
 }
 
 export async function updateAdminUser(adminId: string, userId: string, updates: AdminUserUpdate): Promise<AdminUser> {
