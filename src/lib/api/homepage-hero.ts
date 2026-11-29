@@ -4,9 +4,23 @@ const PUBLIC_HERO_URL = `${API_BASE_URL}/site-settings/homepage-hero`;
 const ADMIN_HERO_URL = `${API_BASE_URL}/admin/site-settings/homepage-hero`;
 const ADMIN_HERO_UPLOAD_URL = `${API_BASE_URL}/admin/site-settings/homepage-hero/upload`;
 
-export type HomepageHeroSlide = { id: string; imageUrl: string };
+export type HomepageHeroSlide = {
+  id: string;
+  imageUrl: string;
+  eyebrow: string;
+  headline: string;
+  description: string;
+  sideText: string;
+};
 
-export const DEFAULT_HERO_SLIDES: HomepageHeroSlide[] = [{ id: "winter-2026", imageUrl: "" }];
+export const DEFAULT_HERO_SLIDES: HomepageHeroSlide[] = [{
+  id: "winter-2026",
+  imageUrl: "",
+  eyebrow: "Winter 2026",
+  headline: "Made for the wild cold.",
+  description: "Technical warmth with a quieter point of view. Built for the first frost, long walks, and every layer between.",
+  sideText: "Styled for Life.",
+}];
 
 export async function getHomepageHeroSlides(): Promise<HomepageHeroSlide[]> {
   const response = await fetch(PUBLIC_HERO_URL);
@@ -17,7 +31,14 @@ export async function getHomepageHeroSlides(): Promise<HomepageHeroSlide[]> {
   }
   return body.slides.filter((slide): slide is HomepageHeroSlide =>
     typeof slide === "object" && slide !== null && "id" in slide && typeof slide.id === "string" && "imageUrl" in slide && typeof slide.imageUrl === "string",
-  );
+  ).map((slide, index) => ({
+    ...DEFAULT_HERO_SLIDES[0],
+    ...slide,
+    eyebrow: typeof slide.eyebrow === "string" ? slide.eyebrow : index === 0 ? DEFAULT_HERO_SLIDES[0].eyebrow : "",
+    headline: typeof slide.headline === "string" ? slide.headline : index === 0 ? DEFAULT_HERO_SLIDES[0].headline : "",
+    description: typeof slide.description === "string" ? slide.description : index === 0 ? DEFAULT_HERO_SLIDES[0].description : "",
+    sideText: typeof slide.sideText === "string" ? slide.sideText : index === 0 ? DEFAULT_HERO_SLIDES[0].sideText : "",
+  }));
 }
 
 export async function saveHomepageHeroSlides(adminId: string, slides: HomepageHeroSlide[]): Promise<void> {
