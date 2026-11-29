@@ -6,6 +6,7 @@ import { SellerProductsTable } from "./seller-products-table";
 import { SellerOrdersTable } from "./seller-orders-table";
 import { SellerSettingsForm } from "./seller-settings-form";
 import { SellerAnalyticsDashboard } from "./seller-analytics-dashboard";
+import { SellerReviewsTable } from "./seller-reviews-table";
 
 function PageHeading({ eyebrow, title, description, action }: { eyebrow: string; title: string; description: string; action?: React.ReactNode }) {
   return (
@@ -74,6 +75,17 @@ export function SellerOrdersPage({ sellerId }: { sellerId: string }) {
       <PageHeading eyebrow="Fulfillment" title="My orders" description="Review orders that include products from your store." />
       <section className="rounded-3xl border border-[#e1e4df] bg-[#f9faf8] p-5 sm:p-7">
         <SellerOrdersTable sellerId={sellerId} />
+      </section>
+    </div>
+  );
+}
+
+export function SellerReviewsPage({ sellerId }: { sellerId: string }) {
+  return (
+    <div className="space-y-7">
+      <PageHeading eyebrow="Customer feedback" title="Reviews" description="Read ratings and feedback customers leave on your products." />
+      <section className="rounded-3xl border border-[#e1e4df] bg-[#f9faf8] p-5 sm:p-7">
+        <SellerReviewsTable sellerId={sellerId} />
       </section>
     </div>
   );

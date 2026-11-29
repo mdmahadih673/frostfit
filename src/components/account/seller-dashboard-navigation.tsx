@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, Boxes, LayoutDashboard, PackagePlus, Settings2, ShoppingBag, WalletCards } from "lucide-react";
+import { BarChart3, Boxes, LayoutDashboard, PackagePlus, Settings2, ShoppingBag, Star, WalletCards } from "lucide-react";
 
 const navigation = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
   { label: "Add product", href: "/dashboard/products/new", icon: PackagePlus },
   { label: "My products", href: "/dashboard/products", icon: Boxes },
   { label: "My orders", href: "/dashboard/orders", icon: ShoppingBag },
+  { label: "Reviews", href: "/dashboard/reviews", icon: Star },
   { label: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
   { label: "Payouts", href: "/dashboard/payouts", icon: WalletCards },
   { label: "Store settings", href: "/dashboard/settings", icon: Settings2 },
