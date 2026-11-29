@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { AlertCircle, Pencil, RefreshCw, Search, ShieldCheck, Trash2, UserRound, X } from "lucide-react";
 
-import { getAdminUsers, removeAdminUser, updateAdminUser, type AdminUser, type AdminUserUpdate } from "@/lib/api/admin/users";
+import { getAdminUsers, removeAdminUser, updateAdminUser, type AdminUser, type AdminUserRole, type AdminUserUpdate } from "@/lib/api/admin/users";
 
 function formatCreatedAt(value: string | null) {
   if (!value) return "—";
@@ -22,6 +22,7 @@ export function AdminUsersManagement({ adminId }: { adminId: string }) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const [roleFilter, setRoleFilter] = useState<"all" | AdminUserRole>("all");
   const [editingUserId, setEditingUserId] = useState<string | null>(null);
   const [draft, setDraft] = useState<AdminUserUpdate>({ name: "", email: "", phone: "", image: "", role: "customer" });
   const [savingUserId, setSavingUserId] = useState<string | null>(null);
@@ -53,9 +54,19 @@ export function AdminUsersManagement({ adminId }: { adminId: string }) {
 
   const visibleUsers = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    if (!normalized) return users;
-    return users.filter((user) => [user.name, user.email, user.phone, user.role].some((value) => value.toLowerCase().includes(normalized)));
-  }, [query, users]);
+    return users.filter((user) => {
+      const matchesRole = roleFilter === "all" || user.role === roleFilter;
+      const matchesQuery = !normalized || [user.name, user.email, user.phone, user.role].some((value) => value.toLowerCase().includes(normalized));
+      return matchesRole && matchesQuery;
+    });
+  }, [query, roleFilter, users]);
+
+  const roleCounts = {
+    all: users.length,
+    customer: users.filter((user) => user.role === "customer").length,
+    seller: users.filter((user) => user.role === "seller").length,
+    admin: users.filter((user) => user.role === "admin").length,
+  };
 
   const startEdit = (user: AdminUser) => {
     setEditingUserId(user.id);
@@ -101,6 +112,17 @@ export function AdminUsersManagement({ adminId }: { adminId: string }) {
         <label className="relative w-full sm:max-w-xs"><span className="sr-only">Search users</span><Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#89918b]" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name, email, role" className="h-10 w-full rounded-full border border-[#d8ddd8] bg-white pl-9 pr-4 text-sm outline-none focus:border-[#1d2c27]" /></label>
       </div>
 
+      <div role="group" aria-label="Filter users by role" className="mt-5 flex flex-wrap gap-2">
+        {([
+          ["all", "All users"],
+          ["customer", "Customers"],
+          ["seller", "Sellers"],
+          ["admin", "Admins"],
+        ] as const).map(([role, label]) => <button key={role} type="button" aria-pressed={roleFilter === role} onClick={() => setRoleFilter(role)} className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition ${roleFilter === role ? "border-[#1d2c27] bg-[#1d2c27] text-white" : "border-[#d8ddd8] bg-white text-[#536057] hover:bg-[#edf0ec]"}`}>
+          {label}<span className={`rounded-full px-1.5 py-0.5 text-[10px] ${roleFilter === role ? "bg-white/15 text-white" : "bg-[#edf0ec] text-[#536057]"}`}>{roleCounts[role]}</span>
+        </button>)}
+      </div>
+
       {error && <div role="alert" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e6d7d4] bg-[#fffaf9] px-4 py-3 text-sm text-[#8b3a2f]"><span className="flex items-center gap-2"><AlertCircle aria-hidden="true" className="size-4 shrink-0" />{error}</span>{!users.length && <button type="button" onClick={() => void loadUsers()} className="inline-flex items-center gap-1 font-medium underline underline-offset-2"><RefreshCw aria-hidden="true" className="size-3.5" />Retry</button>}</div>}
 
       {isLoading ? <div className="py-14 text-center text-sm text-[#788079]">Loading users…</div> : visibleUsers.length ? <div className="mt-5 space-y-3">
@@ -132,7 +154,7 @@ export function AdminUsersManagement({ adminId }: { adminId: string }) {
 
           {confirmRemoveId === user.id && <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ead8d5] bg-[#fff8f6] p-4"><p className="text-sm text-[#775f59]">Remove <span className="font-semibold">{user.name || user.email}</span>? Their sign-in access and saved profile data will be removed. Order history will be kept.</p><div className="flex gap-2"><button type="button" onClick={() => setConfirmRemoveId(null)} className="rounded-full border border-[#d8ddd8] bg-white px-3 py-2 text-xs font-medium text-[#536057]">Cancel</button><button type="button" disabled={removingUserId === user.id} onClick={() => void confirmRemove(user)} className="rounded-full bg-[#a94e42] px-3 py-2 text-xs font-medium text-white disabled:opacity-50">{removingUserId === user.id ? "Removing…" : "Confirm remove"}</button></div></div>}
         </article>)}
-      </div> : <div className="mt-5 rounded-2xl border border-dashed border-[#cbd2cc] bg-white px-5 py-10 text-center"><UserRound aria-hidden="true" className="mx-auto size-7 text-[#9aa39c]" /><p className="mt-3 text-sm font-medium text-[#1d2c27]">{users.length ? "No users match this search" : "No user accounts found"}</p><p className="mt-1 text-sm text-[#788079]">{users.length ? "Try another name, email, phone, or role." : "Accounts will appear here after they are created."}</p></div>}
+      </div> : <div className="mt-5 rounded-2xl border border-dashed border-[#cbd2cc] bg-white px-5 py-10 text-center"><UserRound aria-hidden="true" className="mx-auto size-7 text-[#9aa39c]" /><p className="mt-3 text-sm font-medium text-[#1d2c27]">{users.length ? roleFilter === "all" ? "No users match this search" : `No ${roleFilter === "customer" ? "customers" : roleFilter === "seller" ? "sellers" : "admins"} found` : "No user accounts found"}</p><p className="mt-1 text-sm text-[#788079]">{users.length ? "Try another filter or search term." : "Accounts will appear here after they are created."}</p></div>}
     </section>
   );
 }
