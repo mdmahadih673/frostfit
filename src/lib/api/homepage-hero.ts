@@ -11,6 +11,11 @@ export type HomepageHeroSlide = {
   headline: string;
   description: string;
   sideText: string;
+  eyebrowColor: string;
+  headlineColor: string;
+  headlineAccentColor: string;
+  descriptionColor: string;
+  sideTextColor: string;
 };
 
 export const DEFAULT_HERO_SLIDES: HomepageHeroSlide[] = [{
@@ -20,6 +25,11 @@ export const DEFAULT_HERO_SLIDES: HomepageHeroSlide[] = [{
   headline: "Made for the wild cold.",
   description: "Technical warmth with a quieter point of view. Built for the first frost, long walks, and every layer between.",
   sideText: "Styled for Life.",
+  eyebrowColor: "#6f746e",
+  headlineColor: "#171817",
+  headlineAccentColor: "#89908a",
+  descriptionColor: "#626761",
+  sideTextColor: "#1d2c27",
 }];
 
 export async function getHomepageHeroSlides(): Promise<HomepageHeroSlide[]> {
@@ -38,6 +48,11 @@ export async function getHomepageHeroSlides(): Promise<HomepageHeroSlide[]> {
     headline: typeof slide.headline === "string" ? slide.headline : index === 0 ? DEFAULT_HERO_SLIDES[0].headline : "",
     description: typeof slide.description === "string" ? slide.description : index === 0 ? DEFAULT_HERO_SLIDES[0].description : "",
     sideText: typeof slide.sideText === "string" ? slide.sideText : index === 0 ? DEFAULT_HERO_SLIDES[0].sideText : "",
+    eyebrowColor: typeof slide.eyebrowColor === "string" ? slide.eyebrowColor : DEFAULT_HERO_SLIDES[0].eyebrowColor,
+    headlineColor: typeof slide.headlineColor === "string" ? slide.headlineColor : DEFAULT_HERO_SLIDES[0].headlineColor,
+    headlineAccentColor: typeof slide.headlineAccentColor === "string" ? slide.headlineAccentColor : DEFAULT_HERO_SLIDES[0].headlineAccentColor,
+    descriptionColor: typeof slide.descriptionColor === "string" ? slide.descriptionColor : DEFAULT_HERO_SLIDES[0].descriptionColor,
+    sideTextColor: typeof slide.sideTextColor === "string" ? slide.sideTextColor : DEFAULT_HERO_SLIDES[0].sideTextColor,
   }));
 }
 
