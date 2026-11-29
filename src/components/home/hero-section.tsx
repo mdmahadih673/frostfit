@@ -1,8 +1,23 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+import { getHomepageHeroImage } from "@/lib/api/homepage-hero";
+
 import { PufferCutout } from "./puffer-cutout";
 
 export function HeroSection() {
+  const [backgroundImage, setBackgroundImage] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    getHomepageHeroImage().then((imageUrl) => { if (active) setBackgroundImage(imageUrl); }).catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+
   return (
     <>
+      {backgroundImage ? <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `linear-gradient(rgba(249,249,247,0.62), rgba(249,249,247,0.62)), url("${backgroundImage}")` }} /> : null}
       <div className="relative z-10 grid min-h-[760px] items-center pt-14 lg:grid-cols-[minmax(250px,0.72fr)_minmax(420px,1.35fr)_minmax(260px,0.78fr)] lg:pt-0">
         <div className="relative z-20 self-start pt-4 lg:self-center lg:pt-0">
           <p className="caption-3 mb-4 uppercase tracking-[0.18em] text-[#6f746e]">Winter 2026</p>
