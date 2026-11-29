@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, Boxes, Clock3, LayoutDashboard, MessageSquareText, PackageSearch, ShieldCheck, Store, Users } from "lucide-react";
+import { BarChart3, Boxes, Clock3, LayoutDashboard, MessageSquareText, PackageSearch, ShieldCheck, Store, Tags, Users } from "lucide-react";
 
 const links = [
   { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
@@ -11,6 +11,7 @@ const links = [
   { label: "Seller management", href: "/dashboard/admin/sellers", icon: Store },
   { label: "Review moderation", href: "/dashboard/admin/reviews", icon: MessageSquareText },
   { label: "Users", href: "/dashboard/admin/users", icon: Users },
+  { label: "Catalog management", href: "/dashboard/admin/catalog-management", icon: Tags },
   { label: "Catalog health", href: "/dashboard/admin/catalog", icon: Boxes },
   { label: "Recent listings", href: "/dashboard/admin/recent-listings", icon: PackageSearch },
 ];

@@ -9,7 +9,7 @@ import {
   type SellerProduct,
 } from "@/lib/api/product/get-seller-products";
 
-type ShowcaseMode = "new-arrivals" | "winter";
+type ShowcaseMode = "new-arrivals" | "featured";
 type ShowcaseVariant = "light" | "dark";
 
 type HomeProductShowcaseProps = {
@@ -23,6 +23,13 @@ type HomeProductShowcaseProps = {
 
 function getProductTimestamp(product: SellerProduct) {
   const raw = product.createdAt || product.updatedAt;
+  if (!raw) return 0;
+  const time = new Date(raw).getTime();
+  return Number.isNaN(time) ? 0 : time;
+}
+
+function getFeaturedTimestamp(product: SellerProduct) {
+  const raw = product.featuredAt || product.updatedAt || product.createdAt;
   if (!raw) return 0;
   const time = new Date(raw).getTime();
   return Number.isNaN(time) ? 0 : time;
@@ -98,10 +105,8 @@ export function HomeProductShowcase({
     }
 
     return products
-      .filter(
-        (product) =>
-          product.details?.season?.trim().toLowerCase() === "winter",
-      )
+      .filter((product) => product.isFeatured === true)
+      .sort((a, b) => getFeaturedTimestamp(b) - getFeaturedTimestamp(a))
       .slice(0, 6);
   }, [products, mode]);
 

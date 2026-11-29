@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { AlertCircle, ArrowRight, ArrowUpRight, BarChart3, Boxes, CircleCheck, Clock3, MessageSquareText, PackageSearch, RefreshCw, Store, Users } from "lucide-react";
+import { AlertCircle, ArrowRight, ArrowUpRight, BarChart3, Boxes, CircleCheck, Clock3, MessageSquareText, PackageSearch, RefreshCw, Store, Tags, Users } from "lucide-react";
 
 import { getAdminProducts } from "@/lib/api/admin/products";
 import type { SellerProduct } from "@/lib/api/product/get-seller-products";
@@ -43,6 +43,7 @@ export function AdminOverviewPage({ adminId, name }: { adminId: string; name: st
     { title: "Catalog health", description: "Review listing status and inventory", href: "/dashboard/admin/catalog", icon: Boxes },
     { title: "Platform analytics", description: "View sales and account activity by date", href: "/dashboard/admin/analytics", icon: BarChart3 },
     { title: "Seller management", description: "Check store and product activity", href: "/dashboard/admin/sellers", icon: Users },
+    { title: "Catalog management", description: "Edit categories, seasons, discounts, and featured items", href: "/dashboard/admin/catalog-management", icon: Tags },
     { title: "Review moderation", description: "Hide or remove inappropriate reviews", href: "/dashboard/admin/reviews", icon: MessageSquareText },
     { title: "User accounts", description: "Manage customer, seller, and admin access", href: "/dashboard/admin/users", icon: Users },
   ];

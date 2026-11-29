@@ -3,11 +3,11 @@ import { HomeProductShowcase } from "./home-product-showcase";
 export function TrendingNow() {
   return (
     <HomeProductShowcase
-      eyebrow="Winter edit"
+      eyebrow="Featured edit"
       title="Trending now"
-      mode="winter"
+      mode="featured"
       variant="dark"
-      emptyMessage="No winter products available right now."
+      emptyMessage="No featured products available right now."
     />
   );
 }

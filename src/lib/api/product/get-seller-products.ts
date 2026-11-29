@@ -4,6 +4,8 @@ import type { SellerProductPayload } from "./create-seller-product";
 export type SellerProduct = Omit<SellerProductPayload, "status"> & {
   _id: string;
   status: string;
+  isFeatured?: boolean;
+  featuredAt?: string | null;
   reviewReason?: string;
   reviewedAt?: string | null;
 };
