@@ -13,19 +13,19 @@ const footerGroups = [
   {
     title: "Help",
     links: [
-      { label: "Shipping & returns", href: "#" },
-      { label: "Size guide", href: "#" },
-      { label: "Fabric care", href: "#" },
-      { label: "Contact", href: "mailto:hello@frostfit.com" },
+      { label: "Shipping & returns", href: "/shipping-returns" },
+      { label: "Size guide", href: "/size-guide" },
+      { label: "Fabric care", href: "/fabric-care" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
     title: "Studio",
     links: [
-      { label: "Our story", href: "#" },
-      { label: "Journal", href: "#" },
-      { label: "Stockists", href: "#" },
-      { label: "Careers", href: "#" },
+      { label: "Our story", href: "/our-story" },
+      { label: "Journal", href: "/journal" },
+      { label: "Stockists", href: "/stockists" },
+      { label: "Careers", href: "/careers" },
     ],
   },
 ];
