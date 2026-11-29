@@ -7,6 +7,7 @@ export type SellerProductUpgradePayment = {
   sellerEmail: string;
   amount: number;
   currency: string;
+  transactionId: string;
   stripeSessionId: string;
   paidAt: string | null;
   status: "paid";
