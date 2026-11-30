@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 
 import { DEFAULT_HERO_SLIDES, getHomepageHeroSlides } from "@/lib/api/homepage-hero";
 
 export function HeroSection() {
   const [slides, setSlides] = useState(DEFAULT_HERO_SLIDES);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [failedImageUrls, setFailedImageUrls] = useState<string[]>([]);
 
   useEffect(() => {
     let active = true;
@@ -36,7 +38,19 @@ export function HeroSection() {
   return (
     <>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        {slides.map((slide, index) => <div key={slide.id} className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ transform: `translateX(${(index - activeSlide) * 100}%)`, backgroundImage: slide.imageUrl ? `url("${slide.imageUrl}")` : undefined }} />)}
+        {slides.map((slide, index) => {
+          let isSharePageUrl = false;
+          try {
+            const hostname = new URL(slide.imageUrl).hostname.toLowerCase();
+            isSharePageUrl = ["ibb.co", "www.ibb.co", "imgbb.com", "www.imgbb.com"].includes(hostname);
+          } catch {
+            isSharePageUrl = Boolean(slide.imageUrl);
+          }
+          const imageUnavailable = !slide.imageUrl || isSharePageUrl || failedImageUrls.includes(slide.imageUrl);
+          return <div key={slide.id} className={`absolute inset-0 overflow-hidden transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${imageUnavailable ? "bg-[radial-gradient(ellipse_at_58%_42%,#ffffff_0%,#f7f7f4_48%,#eeefeb_100%)]" : "bg-[#f4f4f1]"}`} style={{ transform: `translateX(${(index - activeSlide) * 100}%)` }}>
+            {!imageUnavailable && <Image src={slide.imageUrl} alt="" aria-hidden="true" fill sizes="100vw" unoptimized className="object-cover object-center" onError={() => setFailedImageUrls((current) => current.includes(slide.imageUrl) ? current : [...current, slide.imageUrl])} />}
+          </div>;
+        })}
       </div>
       <div className="relative z-10 grid min-h-[760px] items-center pt-14 lg:grid-cols-[minmax(250px,0.9fr)_minmax(260px,1fr)] lg:pt-0">
         <div className="relative z-20 self-start pt-4 lg:self-center lg:pt-0">
