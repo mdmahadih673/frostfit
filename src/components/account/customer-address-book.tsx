@@ -11,6 +11,7 @@ import {
   type CustomerAddress,
   type CustomerAddressPayload,
 } from "@/lib/api/customer/addresses";
+import { showToast } from "@/lib/toast";
 
 const emptyAddress: CustomerAddressPayload = {
   fullName: "",
@@ -70,9 +71,12 @@ export function CustomerAddressBook({ customerId }: { customerId: string }) {
         return normalized.sort((left, right) => Number(right.isDefault) - Number(left.isDefault));
       });
       setNotice(editingId ? "Address updated." : "Address saved.");
+      showToast(editingId ? "Address updated." : "Address saved.", "success");
       resetForm();
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Unable to save address.");
+      const message = requestError instanceof Error ? requestError.message : "Unable to save address.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setIsSaving(false);
     }
@@ -110,8 +114,11 @@ export function CustomerAddressBook({ customerId }: { customerId: string }) {
         .map((item) => item._id === updated._id ? updated : { ...item, isDefault: false })
         .sort((left, right) => Number(right.isDefault) - Number(left.isDefault)));
       setNotice("Default address updated.");
+      showToast("Default address updated.", "success");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Unable to update default address.");
+      const message = requestError instanceof Error ? requestError.message : "Unable to update default address.";
+      setError(message);
+      showToast(message, "error");
     }
   };
 
@@ -124,8 +131,11 @@ export function CustomerAddressBook({ customerId }: { customerId: string }) {
       setAddresses(await getCustomerAddresses(customerId));
       if (editingId === address._id) resetForm();
       setNotice("Address removed.");
+      showToast("Address removed.", "success");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Unable to remove address.");
+      const message = requestError instanceof Error ? requestError.message : "Unable to remove address.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setRemovingId(null);
     }

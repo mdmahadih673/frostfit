@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { LoaderCircle, Save } from "lucide-react";
 
 import { getAdminSellerProductPlan, saveAdminSellerProductPlan, type AdminSellerProductPlan } from "@/lib/api/admin/seller-product-plan";
+import { showToast } from "@/lib/toast";
 
 export function AdminSellerProductPlanSettings({ adminId }: { adminId: string }) {
   const [plan, setPlan] = useState<AdminSellerProductPlan | null>(null);
@@ -37,6 +38,7 @@ export function AdminSellerProductPlanSettings({ adminId }: { adminId: string })
       const result = await saveAdminSellerProductPlan(adminId, { upgradeAmount: Number(amount), currency });
       setPlan(result);
       setNotice("Seller upgrade price saved.");
+      showToast("Seller upgrade price saved.", "success");
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Could not save upgrade settings.");
     } finally { setSaving(false); }

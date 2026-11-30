@@ -5,6 +5,7 @@ import Image from "next/image";
 import { AlertCircle, ArrowDown, ArrowUp, Image as ImageIcon, Plus, RefreshCw, Save, Trash2 } from "lucide-react";
 
 import { DEFAULT_HERO_SLIDES, getHomepageHeroSlides, saveHomepageHeroSlides, uploadHomepageHeroImage, type HomepageHeroSlide } from "@/lib/api/homepage-hero";
+import { showToast } from "@/lib/toast";
 
 export function AdminHeroBannerSettings({ adminId }: { adminId: string }) {
   const [slides, setSlides] = useState<HomepageHeroSlide[]>(DEFAULT_HERO_SLIDES);
@@ -88,8 +89,11 @@ export function AdminHeroBannerSettings({ adminId }: { adminId: string }) {
       const uploadedUrl = await uploadHomepageHeroImage(adminId, { filename: file.name, mimeType: file.type, imageBase64: btoa(binary) });
       updateSlide(slideId, uploadedUrl);
       setNotice("Image uploaded. Save slides to add it to the homepage carousel.");
+      showToast("Image uploaded. Save slides to add it to the homepage carousel.", "success");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Could not upload image.");
+      const message = requestError instanceof Error ? requestError.message : "Could not upload image.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setUploadingSlideId(null);
     }
@@ -109,8 +113,11 @@ export function AdminHeroBannerSettings({ adminId }: { adminId: string }) {
       setSlides(cleaned);
       setSavedSlides(cleaned);
       setNotice("Hero slides saved. The homepage will cycle through them automatically.");
+      showToast("Hero slides saved. The homepage will cycle through them automatically.", "success");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Could not save hero slides.");
+      const message = requestError instanceof Error ? requestError.message : "Could not save hero slides.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setIsSaving(false);
     }

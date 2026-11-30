@@ -11,6 +11,7 @@ import {
   type SellerProduct,
   updateSellerProduct,
 } from "@/lib/api/product/get-seller-products";
+import { showToast } from "@/lib/toast";
 
 function getStock(product: SellerProduct) {
   return product.variants.reduce((total, variant) => total + variant.stock, 0);
@@ -106,8 +107,11 @@ export function SellerProductsTable({ sellerId }: { sellerId: string }) {
       });
       setProducts((current) => current.map((product) => product._id === updatedProduct._id ? updatedProduct : product));
       setEditingProduct(null);
+      showToast("Product updated.", "success");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Unable to update product.");
+      const message = requestError instanceof Error ? requestError.message : "Unable to update product.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setIsSaving(false);
     }
@@ -122,8 +126,11 @@ export function SellerProductsTable({ sellerId }: { sellerId: string }) {
       setProducts((current) => current.filter((product) => product._id !== productId));
       setPendingDeleteId(null);
       if (previewProduct?._id === productId) setPreviewProduct(null);
+      showToast("Product removed.", "success");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Unable to delete product.");
+      const message = requestError instanceof Error ? requestError.message : "Unable to delete product.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setDeletingId(null);
     }

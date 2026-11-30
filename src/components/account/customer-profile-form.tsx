@@ -5,6 +5,7 @@ import { AlertCircle, Check, LoaderCircle, Save, UserRound } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getCustomerProfile, updateCustomerProfile } from "@/lib/api/customer/profile";
+import { showToast } from "@/lib/toast";
 
 type CustomerProfileFormProps = {
   customerId: string;
@@ -55,8 +56,11 @@ export function CustomerProfileForm({ customerId, initialName, email, initialIma
     try {
       await updateCustomerProfile(customerId, { name: name.trim(), phone: phone.trim(), image: image.trim() });
       setNotice("Profile updated successfully.");
+      showToast("Profile updated successfully.", "success");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Unable to update profile.");
+      const message = requestError instanceof Error ? requestError.message : "Unable to update profile.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setIsSaving(false);
     }

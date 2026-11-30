@@ -20,6 +20,7 @@ import {
   placeCustomerOrder,
   type PaymentMethod,
 } from "@/lib/api/customer/orders";
+import { showToast } from "@/lib/toast";
 import {
   getSavedItems,
   type SavedOrderItem,
@@ -217,14 +218,13 @@ export function CustomerCheckout({
         },
         paymentMethod,
       });
+      showToast("Order placed successfully.", "success");
 
       router.push("/dashboard?tab=orders&ordered=1");
     } catch (requestError) {
-      setSubmitError(
-        requestError instanceof Error
-          ? requestError.message
-          : "Could not place order. Please try again.",
-      );
+      const message = requestError instanceof Error ? requestError.message : "Could not place order. Please try again.";
+      setSubmitError(message);
+      showToast(message, "error");
     } finally {
       setIsSubmitting(false);
     }

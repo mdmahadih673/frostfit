@@ -7,6 +7,7 @@ import { LayoutDashboard, LogOut, UserRound } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
 import { USER_ROLES } from "@/lib/user-roles";
+import { showToast } from "@/lib/toast";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -32,14 +33,19 @@ export function NavbarAccount() {
       const { error: signOutError } = await authClient.signOut();
 
       if (signOutError) {
-        setError(signOutError.message ?? "Could not sign out. Please try again.");
+        const message = signOutError.message ?? "Could not sign out. Please try again.";
+        setError(message);
+        showToast(message, "error");
         return;
       }
 
+      showToast("Signed out successfully.", "success");
       router.refresh();
     } catch (signOutError) {
       console.error("Sign-out failed:", signOutError);
-      setError("Could not sign out. Please try again.");
+      const message = "Could not sign out. Please try again.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setIsSigningOut(false);
     }

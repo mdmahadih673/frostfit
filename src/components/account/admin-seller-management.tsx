@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AlertCircle, RefreshCw, Search, ShieldAlert, Store, Users } from "lucide-react";
 
 import { getManagedSellers, setManagedSellerStatus, type ManagedSeller } from "@/lib/api/admin/sellers";
+import { showToast } from "@/lib/toast";
 
 function formatDate(value: string | null) {
   if (!value) return "—";
@@ -59,8 +60,11 @@ export function AdminSellerManagement({ adminId }: { adminId: string }) {
       await setManagedSellerStatus(adminId, seller.id, status);
       setSellers((current) => current.map((item) => item.id === seller.id ? { ...item, status } : item));
       setPendingSeller(null);
+      showToast(`Seller ${status === "active" ? "unsuspended" : "suspended"}.`, "success");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Could not update seller status.");
+      const message = requestError instanceof Error ? requestError.message : "Could not update seller status.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setUpdatingSellerId(null);
     }

@@ -6,6 +6,7 @@ import { AlertCircle, Boxes, Check, Pencil, RefreshCw, Search, Star, X } from "l
 import { getAdminProducts } from "@/lib/api/admin/products";
 import { updateAdminCatalogProduct, type AdminCatalogUpdates } from "@/lib/api/admin/catalog";
 import type { SellerProduct } from "@/lib/api/product/get-seller-products";
+import { showToast } from "@/lib/toast";
 
 const seasons = ["Winter", "Summer", "Autumn", "Spring", "All season"] as const;
 
@@ -77,8 +78,9 @@ export function AdminCatalogManagement({ adminId }: { adminId: string }) {
     try {
       await updateProduct(editing, { categoryId, season, discountPrice: numericDiscount });
       setNotice("Catalog settings saved.");
+      showToast("Catalog settings saved.", "success");
       setEditing(null);
-    } catch (requestError) { setError(requestError instanceof Error ? requestError.message : "Could not save catalog settings."); }
+    } catch (requestError) { const message = requestError instanceof Error ? requestError.message : "Could not save catalog settings."; setError(message); showToast(message, "error"); }
     finally { setSaving(false); }
   };
 
@@ -90,7 +92,8 @@ export function AdminCatalogManagement({ adminId }: { adminId: string }) {
     try {
       await updateProduct(product, { isFeatured: !product.isFeatured });
       setNotice(product.isFeatured ? "Product removed from the homepage featured section." : "Product added to the homepage featured section.");
-    } catch (requestError) { setError(requestError instanceof Error ? requestError.message : "Could not update featured products."); }
+      showToast(product.isFeatured ? "Product removed from the homepage featured section." : "Product added to the homepage featured section.", "success");
+    } catch (requestError) { const message = requestError instanceof Error ? requestError.message : "Could not update featured products."; setError(message); showToast(message, "error"); }
     finally { setUpdatingFeaturedId(null); }
   };
 

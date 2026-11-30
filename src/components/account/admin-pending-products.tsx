@@ -5,6 +5,7 @@ import { AlertCircle, Boxes, Check, CircleCheck, RefreshCw, X } from "lucide-rea
 
 import { getAdminProducts, reviewSellerProduct } from "@/lib/api/admin/products";
 import type { SellerProduct } from "@/lib/api/product/get-seller-products";
+import { showToast } from "@/lib/toast";
 
 function formatPrice(value: number) {
   return value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -44,7 +45,8 @@ export function AdminPendingProducts({ adminId }: { adminId: string }) {
       setProducts((current) => current.filter((item) => item._id !== product._id));
       setRejectingId(null);
       setReason("");
-    } catch (requestError) { setError(requestError instanceof Error ? requestError.message : "Could not update the product review."); }
+      showToast(`Product ${decision}.`, "success");
+    } catch (requestError) { const message = requestError instanceof Error ? requestError.message : "Could not update the product review."; setError(message); showToast(message, "error"); }
     finally { setReviewingId(null); }
   };
 

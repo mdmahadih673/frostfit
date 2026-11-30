@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 
 import { Navbar } from "@/components/home/navbar";
+import { showToast } from "@/lib/toast";
 import { CustomerAddressBook } from "@/components/account/customer-address-book";
 import {
   AlertDialog,
@@ -132,13 +133,16 @@ export function CustomerDashboard({
     setReturnError(null);
     try {
       await requestOrderReturn(customerId, order._id, returnReason);
+      showToast("Return request submitted.", "success");
       setOrders((current) => current.map((item) => item._id === order._id
         ? { ...item, returnRequest: { status: "requested", reason: returnReason.trim(), requestedAt: new Date().toISOString() } }
         : item));
       setReturnOrderId(null);
       setReturnReason("");
     } catch (error) {
-      setReturnError(error instanceof Error ? error.message : "Unable to submit return request.");
+      const message = error instanceof Error ? error.message : "Unable to submit return request.";
+      setReturnError(message);
+      showToast(message, "error");
     } finally {
       setReturnBusyId(null);
     }
@@ -263,14 +267,13 @@ export function CustomerDashboard({
     setRemovingItemId(itemId);
     try {
       await removeSavedItem(customerId, itemId);
+      showToast("Item removed from saved items.", "success");
       setSavedItems((prev) => prev.filter((item) => item._id !== itemId));
       setSelectedIds((prev) => prev.filter((id) => id !== itemId));
     } catch (requestError) {
-      setSavedError(
-        requestError instanceof Error
-          ? requestError.message
-          : "Could not remove item.",
-      );
+      const message = requestError instanceof Error ? requestError.message : "Could not remove item.";
+      setSavedError(message);
+      showToast(message, "error");
     } finally {
       setRemovingItemId(null);
     }
@@ -281,16 +284,15 @@ export function CustomerDashboard({
     setOrdersError(null);
     try {
       await cancelCustomerOrder(customerId, orderId);
+      showToast("Order cancelled.", "success");
       setOrders((currentOrders) =>
         currentOrders.map((order) => order._id === orderId ? { ...order, status: "cancelled" } : order),
       );
       setOrderToCancel(null);
     } catch (cancelError) {
-      setOrdersError(
-        cancelError instanceof Error
-          ? cancelError.message
-          : "Failed to cancel order.",
-      );
+      const message = cancelError instanceof Error ? cancelError.message : "Failed to cancel order.";
+      setOrdersError(message);
+      showToast(message, "error");
     } finally {
       setCancellingOrderId(null);
     }

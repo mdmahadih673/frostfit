@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AlertCircle, ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 
 import { getSellerStoreSettings, saveSellerStoreSettings } from "@/lib/api/seller/store";
+import { showToast } from "@/lib/toast";
 
 const inputClassName =
   "mt-2 h-11 w-full rounded-xl border border-[#d9ded8] bg-white px-3 text-sm text-[#1d2c27] outline-none transition focus:border-[#536b5e] focus:ring-2 focus:ring-[#536b5e]/15 placeholder:text-[#9aa39c]";
@@ -43,8 +44,11 @@ export function SellerSettingsForm({ sellerId }: { sellerId: string }) {
       setContactEmail(settings.contactEmail);
       setDescription(settings.description);
       setNotice("Your store settings have been saved.");
+      showToast("Your store settings have been saved.", "success");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Could not save store settings.");
+      const message = requestError instanceof Error ? requestError.message : "Could not save store settings.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setIsSaving(false);
     }

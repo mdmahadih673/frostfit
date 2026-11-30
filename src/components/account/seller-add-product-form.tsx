@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { CircleAlert, ImagePlus, Plus, Trash2 } from "lucide-react";
 
 import { createSellerProduct, type SellerProductPayload } from "@/lib/api/product/create-seller-product";
+import { showToast } from "@/lib/toast";
 
 type ProductVariantDraft = {
   id: number;
@@ -113,10 +114,12 @@ export function SellerAddProductForm({ sellerId }: { sellerId: string }) {
 
     try {
       await createSellerProduct(productPayload);
+      showToast("Product submitted for review.", "success");
       router.push("/dashboard/products?created=1");
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unable to create product.";
       setSubmitError(message);
+      showToast(message, "error");
     } finally {
       setIsSubmitting(false);
     }

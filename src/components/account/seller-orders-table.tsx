@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AlertCircle, Check, Eye, RefreshCw, ShoppingBag, X } from "lucide-react";
 
 import { getSellerOrders, type SellerOrder, updateSellerOrderStatus, updateSellerReturnRequest } from "@/lib/api/seller/orders";
+import { showToast } from "@/lib/toast";
 
 function formatDate(value: string) {
   const date = new Date(value);
@@ -28,8 +29,11 @@ export function SellerOrdersTable({ sellerId }: { sellerId: string }) {
     try {
       await updateSellerOrderStatus(sellerId, order._id, status, trackingUrlDraft);
       setOrders((current) => current.map((item) => item._id === order._id ? { ...item, status, trackingUrl: trackingUrlDraft.trim() } : item));
+      showToast(`Order ${status}.`, "success");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Unable to update order status.");
+      const message = requestError instanceof Error ? requestError.message : "Unable to update order status.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setUpdatingOrderId(null);
     }
@@ -41,8 +45,11 @@ export function SellerOrdersTable({ sellerId }: { sellerId: string }) {
     try {
       await updateSellerOrderStatus(sellerId, order._id, undefined, trackingUrlDraft);
       setOrders((current) => current.map((item) => item._id === order._id ? { ...item, trackingUrl: trackingUrlDraft.trim() } : item));
+      showToast("Tracking link saved.", "success");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Unable to save tracking link.");
+      const message = requestError instanceof Error ? requestError.message : "Unable to save tracking link.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setUpdatingOrderId(null);
     }
@@ -56,8 +63,11 @@ export function SellerOrdersTable({ sellerId }: { sellerId: string }) {
       setOrders((current) => current.map((item) => item._id === order._id && item.returnRequest
         ? { ...item, returnRequest: { ...item.returnRequest, status, updatedAt: new Date().toISOString() } }
         : item));
+      showToast(`Return request ${status}.`, "success");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Unable to update return request.");
+      const message = requestError instanceof Error ? requestError.message : "Unable to update return request.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setUpdatingOrderId(null);
     }

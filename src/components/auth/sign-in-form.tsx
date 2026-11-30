@@ -6,6 +6,7 @@ import { useState, type FormEvent } from "react";
 
 import { authClient } from "@/lib/auth-client";
 import { signInWithDemoAccount, type DemoAccountRole } from "@/lib/api/auth/demo-sign-in";
+import { showToast } from "@/lib/toast";
 
 import { FormField, inputClassName, submitButtonClassName } from "./form-field";
 import { PasswordInput } from "./password-input";
@@ -30,21 +31,22 @@ export function SignInForm({ showDemoAccounts = false }: { showDemoAccounts?: bo
       });
 
       if (signInError) {
-        setError(signInError.message ?? "Could not sign in. Check your email and password, then try again.");
+        const message = signInError.message ?? "Could not sign in. Check your email and password, then try again.";
+        setError(message);
+        showToast(message, "error");
         return;
       }
 
       if (data) {
+        showToast("Signed in successfully.", "success");
         setPassword("");
         router.push("/dashboard");
         router.refresh();
       }
     } catch (signInError) {
-      setError(
-        signInError instanceof Error
-          ? signInError.message
-          : "Could not sign in. Please try again.",
-      );
+      const message = signInError instanceof Error ? signInError.message : "Could not sign in. Please try again.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setIsPending(false);
     }
@@ -55,10 +57,13 @@ export function SignInForm({ showDemoAccounts = false }: { showDemoAccounts?: bo
     setIsPending(true);
     try {
       await signInWithDemoAccount(role);
+      showToast("Signed in successfully.", "success");
       router.push("/dashboard");
       router.refresh();
     } catch (signInError) {
-      setError(signInError instanceof Error ? signInError.message : "Could not sign in with this demo account.");
+      const message = signInError instanceof Error ? signInError.message : "Could not sign in with this demo account.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setIsPending(false);
     }

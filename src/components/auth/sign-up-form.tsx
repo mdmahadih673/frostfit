@@ -6,6 +6,7 @@ import { useState, type FormEvent } from "react";
 
 import { authClient } from "@/lib/auth-client";
 import { SIGN_UP_ROLES, USER_ROLES } from "@/lib/user-roles";
+import { showToast } from "@/lib/toast";
 
 import { useAuthRole } from "./auth-role-context";
 import { FormField, inputClassName, submitButtonClassName } from "./form-field";
@@ -44,18 +45,23 @@ export function SignUpForm() {
       console.log("Sign-up error:", signUpError);
 
       if (signUpError) {
-        setError(signUpError.message ?? "Could not create your account. Please try again.");
+        const message = signUpError.message ?? "Could not create your account. Please try again.";
+        setError(message);
+        showToast(message, "error");
         return;
       }
 
       if (data) {
+        showToast("Account created successfully.", "success");
         setPassword("");
         router.push("/");
         router.refresh();
       }
     } catch (signUpError) {
       console.error("Sign-up failed:", signUpError);
-      setError("Could not create your account. Please try again.");
+      const message = "Could not create your account. Please try again.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setIsPending(false);
     }

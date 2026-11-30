@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import { AlertCircle, Pencil, Plus, RefreshCw, Search, ShieldCheck, Trash2, UserRound, UserRoundPlus, X } from "lucide-react";
 
 import { createAdminUser, getAdminUsers, removeAdminUser, updateAdminUser, type AdminUser, type AdminUserCreate, type AdminUserRole, type AdminUserUpdate } from "@/lib/api/admin/users";
+import { showToast } from "@/lib/toast";
 
 function formatCreatedAt(value: string | null) {
   if (!value) return "—";
@@ -120,6 +121,7 @@ export function AdminUsersManagement({ adminId }: { adminId: string }) {
       setNewUser({ name: "", email: "", phone: "", image: "", role: "customer", password: "" });
       setShowCreateForm(false);
       setNotice(`${created.name} was added as a ${created.role}.`);
+      showToast(`${created.name} was added as a ${created.role}.`, "success");
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Could not create user.");
     } finally {

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AlertCircle, Eye, EyeOff, MessageSquareText, RefreshCw, Search, Star, Trash2 } from "lucide-react";
 
 import { getReviewsForModeration, removeModeratedReview, setReviewVisibility, type ModeratedReview } from "@/lib/api/admin/reviews";
+import { showToast } from "@/lib/toast";
 
 function formatDate(value: string | null) {
   if (!value) return "—";
@@ -54,8 +55,11 @@ export function AdminReviewModeration({ adminId }: { adminId: string }) {
     try {
       await setReviewVisibility(adminId, review._id, isHidden);
       setReviews((current) => current.map((item) => item._id === review._id ? { ...item, isHidden } : item));
+      showToast(isHidden ? "Review hidden." : "Review is visible again.", "success");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Could not update review visibility.");
+      const message = requestError instanceof Error ? requestError.message : "Could not update review visibility.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setUpdatingReviewId(null);
     }
@@ -68,8 +72,11 @@ export function AdminReviewModeration({ adminId }: { adminId: string }) {
       await removeModeratedReview(adminId, reviewId);
       setReviews((current) => current.filter((review) => review._id !== reviewId));
       setConfirmRemoveId(null);
+      showToast("Review removed.", "success");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Could not remove review.");
+      const message = requestError instanceof Error ? requestError.message : "Could not remove review.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setUpdatingReviewId(null);
     }

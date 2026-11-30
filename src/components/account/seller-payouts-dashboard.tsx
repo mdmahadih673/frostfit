@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AlertCircle, ArrowDownToLine, CircleDollarSign, Clock3, RefreshCw, WalletCards } from "lucide-react";
 
 import { getSellerPayoutSummary, requestSellerPayout, type SellerPayoutSummary } from "@/lib/api/seller/store";
+import { showToast } from "@/lib/toast";
 
 function formatPrice(value: number) {
   return value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -52,9 +53,12 @@ export function SellerPayoutsDashboard({ sellerId }: { sellerId: string }) {
     try {
       await requestSellerPayout(sellerId);
       setNotice("Your payout request was saved for manual review.");
+      showToast("Your payout request was saved for manual review.", "success");
       setSummary(await getSellerPayoutSummary(sellerId));
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Could not submit payout request.");
+      const message = requestError instanceof Error ? requestError.message : "Could not submit payout request.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setIsRequesting(false);
     }

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AlertCircle, Banknote, Check, Clock3, LoaderCircle, RefreshCw, Search, X } from "lucide-react";
 
 import { getAdminPayoutRequests, updateAdminPayoutRequest, type AdminPayoutRequest } from "@/lib/api/admin/payouts";
+import { showToast } from "@/lib/toast";
 
 function formatPrice(value: number) {
   return value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -62,7 +63,8 @@ export function AdminPayoutManagement({ adminId }: { adminId: string }) {
       setRequests((current) => current.map((item) => item._id === request._id ? { ...item, ...updated, seller: item.seller } : item));
       setRejectingId(null);
       setReason("");
-    } catch (requestError) { setError(requestError instanceof Error ? requestError.message : "Could not update payout request."); }
+      showToast(`Payout request marked ${status}.`, "success");
+    } catch (requestError) { const message = requestError instanceof Error ? requestError.message : "Could not update payout request."; setError(message); showToast(message, "error"); }
     finally { setUpdatingId(null); }
   };
 

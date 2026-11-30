@@ -22,6 +22,7 @@ import {
 import { saveItemForOrder } from "@/lib/api/customer/saved-items";
 import { authClient } from "@/lib/auth-client";
 import { getProductReviews, saveProductReview, type ProductReviewSummary } from "@/lib/api/product/reviews";
+import { showToast } from "@/lib/toast";
 
 function formatPrice(value: number) {
   return value.toLocaleString(undefined, {
@@ -76,6 +77,7 @@ export function ProductDetailsView({ productId }: { productId: string }) {
     setReviewMessage("");
     try {
       const saved = await saveProductReview(customerId, product._id, reviewRating, reviewComment);
+      showToast("Review submitted.", "success");
       setReviewSummary((current) => {
         const currentReviews = current?.reviews ?? [];
         const reviews = [saved, ...currentReviews.filter((item) => item.customerId !== customerId)];
@@ -84,7 +86,9 @@ export function ProductDetailsView({ productId }: { productId: string }) {
       setReviewComment("");
       setReviewMessage("Your review is saved.");
     } catch (error) {
-      setReviewMessage(error instanceof Error ? error.message : "Could not save your review.");
+      const message = error instanceof Error ? error.message : "Could not save your review.";
+      setReviewMessage(message);
+      showToast(message, "error");
     } finally {
       setReviewBusy(false);
     }
@@ -243,6 +247,7 @@ export function ProductDetailsView({ productId }: { productId: string }) {
         color: selectedColor,
         quantity,
       });
+      showToast("Item saved for your order.", "success");
 
       setAddedToBag(true);
     } catch (requestError) {
@@ -262,6 +267,7 @@ export function ProductDetailsView({ productId }: { productId: string }) {
           ? requestError.message
           : "Could not save item.",
       );
+      showToast(requestError instanceof Error ? requestError.message : "Could not save item.", "error");
     } finally {
       setIsSavingItem(false);
     }
