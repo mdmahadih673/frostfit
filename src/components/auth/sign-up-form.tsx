@@ -146,9 +146,9 @@ export function SignUpForm() {
               terms
             </a>{" "}
             and{" "}
-            <a href="#" className="text-[#1d2c27] underline-offset-4 transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d2c27]">
+            <Link href="/privacy" className="text-[#1d2c27] underline-offset-4 transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d2c27]">
               privacy policy
-            </a>
+            </Link>
             .
           </span>
         </label>

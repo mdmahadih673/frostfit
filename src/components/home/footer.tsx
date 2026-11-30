@@ -85,9 +85,9 @@ export function Footer() {
         <div className="mt-14 flex flex-col gap-4 border-t border-[#dcdcd6] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="caption-4 text-[#6f746e]">© 2026 FrostFit. Made for the wild cold.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <a href="#" className="caption-4 text-[#6f746e] transition-colors duration-300 hover:text-[#1d2c27] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d2c27]">
+            <Link href="/privacy" className="caption-4 text-[#6f746e] transition-colors duration-300 hover:text-[#1d2c27] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d2c27]">
               Privacy
-            </a>
+            </Link>
             <a href="#" className="caption-4 text-[#6f746e] transition-colors duration-300 hover:text-[#1d2c27] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d2c27]">
               Terms
             </a>
