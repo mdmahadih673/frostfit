@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
   AlertCircle,
@@ -43,6 +44,7 @@ function formatDate(value?: string) {
 }
 
 export function ProductDetailsView({ productId }: { productId: string }) {
+  const router = useRouter();
   const { data: session } = authClient.useSession();
   const [product, setProduct] = useState<SellerProduct | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -223,7 +225,8 @@ export function ProductDetailsView({ productId }: { productId: string }) {
     if (!product || availableStock <= 0 || isSavingItem) return;
     const customerId = session?.user.id;
     if (!customerId) {
-      setNeedsSignIn(true);
+      showToast("Please sign in to select this item for your order.", "warning");
+      router.push("/sign-in");
       return;
     }
 
@@ -260,6 +263,9 @@ export function ProductDetailsView({ productId }: { productId: string }) {
 
       if (status === 401) {
         setNeedsSignIn(true);
+        showToast("Your session has expired. Please sign in to continue.", "warning");
+        router.push("/sign-in");
+        return;
       }
 
       setSaveError(
